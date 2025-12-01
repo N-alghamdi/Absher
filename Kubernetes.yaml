@@ -1,0 +1,10 @@
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  # check if the app is alive every 3 seconds
+  periodSeconds: 3
+  # if it fails 3 times then kill and restart it
+  failureThreshold: 3
+
+  

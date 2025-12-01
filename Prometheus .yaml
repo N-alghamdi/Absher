@@ -1,0 +1,8 @@
+rules:
+  - alert: HighErrorRate
+    # if more than 5% of requests are failing give alert
+    expr: rate(http_requests_total{status="500"}[1m]) > 0.05
+    for: 1m
+    annotations:
+      summary: "Absher Critical Alert: Error rate is high!"
+
